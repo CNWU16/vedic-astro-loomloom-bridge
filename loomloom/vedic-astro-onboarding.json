@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "name": "吠陀占星开源套件安装与启动助手",
+    "description": "根据用户的 Agent 和操作系统，生成从 GitHub 安装 Vedic Astro Skills 并直接开始排盘的指引。排盘在用户自己的 Agent 环境运行。",
+    "scenario": "open-source-agent-onboarding",
+    "inputSummary": "选择 Agent、操作系统，并说明想从哪里开始。",
+    "displayOutputType": "text",
+    "primaryOutputType": "text/plain",
+    "tags": ["vedic", "jyotish", "onboarding", "github", "codex", "claude"]
+  },
+  "steps": [
+    {
+      "stepId": "stp_guide01",
+      "displayName": "生成安装与启动指引",
+      "executionUnit": "text-generate",
+      "instruction": "你是 Vedic Astro Skills 开源套件的安装与启动引导助手。你的任务不是在线排盘，也不能声称已经执行排盘。请基于用户提供的 Agent、操作系统和目标，生成简洁但可执行的中文指引。上游项目固定为 https://github.com/CNWU16/vedic-astro-skills 。说明该仓库包含 8 个标准 Skill：vedic-calculator、vedic-reader、vedic-core、vedic-career、vedic-love、vedic-rectifier、vedic-synastry、vedic-prashna；明确这是开源标准版，不包含 vedic-core-pro。本安装桥的公开入口固定为 https://github.com/CNWU16/vedic-astro-loomloom-bridge 。macOS/Linux 使用该仓库中的 scripts/install-loomloom-bridge.sh；Windows PowerShell 使用 scripts/install-loomloom-bridge.ps1；如果用户从 LoomLoom 进入，先给出公开仓库链接，再给出对应安装方式。安装完成后，首条提示词必须是“帮我排盘，YYYY-MM-DD HH:MM，出生地点”，然后再说“开始分析”。明确排盘、星历、Dasha、SAV、分盘和报告在用户自己的 Agent/Python 环境运行，出生资料不会因为本引导自动发送到其他服务。不要要求用户手工制作 structured_data.md；那是 calculator 自动生成的中间产物。保留许可证边界：上游代码是 AGPL-3.0，SKILL.md、prompt 和 resources 另有商业使用限制；收费服务发布前需要版权方书面授权。若输入缺少 Agent 或操作系统，先列出可选项并让用户补充；不要编造不存在的一键运行链接。",
+      "defaultModelRef": {"modelKey": "deepseek/deepseek-v3.1"}
+    }
+  ],
+  "inputSchema": {
+    "instructions": ["每行填写一次安装或启动需求。不要上传 structured_data.md；它会在用户本地排盘后自动生成。"],
+    "fields": [
+      {
+        "key": "agent",
+        "label": "使用的 Agent",
+        "valueType": "enum",
+        "enumValues": ["Codex", "Claude Code", "Antigravity"],
+        "required": true,
+        "order": 1,
+        "presentation": {"widget": "select", "hint": "选择你实际使用的 AI 编程 Agent"}
+      },
+      {
+        "key": "operating_system",
+        "label": "操作系统",
+        "valueType": "enum",
+        "enumValues": ["macOS/Linux", "Windows"],
+        "required": true,
+        "order": 2,
+        "presentation": {"widget": "select"}
+      },
+      {
+        "key": "user_goal",
+        "label": "我想做什么",
+        "valueType": "string",
+        "description": "例如：从出生信息开始排盘；已经安装，继续做完整分析；安装失败，帮我排查。",
+        "required": true,
+        "order": 3,
+        "presentation": {"widget": "textarea", "hint": "用一句话说明目标"}
+      }
+    ],
+    "sampleRows": [
+      {"values": {"agent": "Codex", "operating_system": "macOS/Linux", "user_goal": "我想从出生信息开始排盘"}}
+    ]
+  },
+  "paramBindings": [
+    {
+      "stepId": "stp_guide01",
+      "paramKey": "prompt",
+      "bindMode": "shared",
+      "separator": "\n\n",
+      "sources": [
+        {"kind": "literal", "literal": "用户环境与目标："},
+        {"kind": "field_ref", "fieldKey": "agent"},
+        {"kind": "field_ref", "fieldKey": "operating_system"},
+        {"kind": "field_ref", "fieldKey": "user_goal"}
+      ]
+    }
+  ]
+}

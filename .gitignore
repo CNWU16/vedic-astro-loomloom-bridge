@@ -1,0 +1,14 @@
+# Local calculator environments and generated chart artifacts
+**/venv/
+**/.venv/
+**/structured_data.md
+**/user_context.md
+**/*.se1
+
+# Local credentials and tool state
+.env
+.env.*
+!.env.example
+.loomloom/
+.DS_Store
+Thumbs.db
