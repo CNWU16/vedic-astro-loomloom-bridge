@@ -5,7 +5,7 @@
     "scenario": "open-source-agent-onboarding",
     "inputSummary": "选择 Agent、操作系统，并说明想从哪里开始。",
     "displayOutputType": "text",
-    "primaryOutputType": "text/plain",
+    "primaryOutputType": "text",
     "tags": ["vedic", "jyotish", "onboarding", "github", "codex", "claude"]
   },
   "steps": [
